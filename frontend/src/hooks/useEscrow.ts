@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useAccount, useSignTypedData } from 'wagmi';
 import { readContract, writeContract, waitForTransactionReceipt } from 'wagmi/actions';
+import { polygonAmoy } from 'wagmi/chains';
 import { wagmiConfig } from '../config/wagmi';
 import {
   ENERGY_TOKEN_ADDRESS,
@@ -66,6 +67,7 @@ export function useEscrowOrder() {
           abi: ENERGY_TOKEN_ABI,
           functionName: 'allowance',
           args: [address, TRADE_SETTLEMENT_ADDRESS],
+          authorizationList: undefined,
         })) as bigint;
 
         if (allowance < amount) {
@@ -75,6 +77,8 @@ export function useEscrowOrder() {
             abi: ENERGY_TOKEN_ABI,
             functionName: 'approve',
             args: [TRADE_SETTLEMENT_ADDRESS, amount],
+            account: address,
+            chain: polygonAmoy,
           });
           setStage('approving');
           await waitForTransactionReceipt(wagmiConfig, { hash: approveHash });
@@ -83,6 +87,7 @@ export function useEscrowOrder() {
         setStage('awaiting-signature');
         const order = { seller: address, amount, price, nonce, deadline };
         const signature = await signTypedDataAsync({
+          account: address,
           domain: orderDomain(),
           types: ORDER_TYPES,
           primaryType: 'Order',
@@ -95,6 +100,8 @@ export function useEscrowOrder() {
           abi: TRADE_SETTLEMENT_ABI,
           functionName: 'escrowOrder',
           args: [order, signature],
+          account: address,
+          chain: polygonAmoy,
         });
         await waitForTransactionReceipt(wagmiConfig, { hash: escrowHash });
 

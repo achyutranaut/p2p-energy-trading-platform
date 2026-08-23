@@ -23,7 +23,7 @@ export function TradePanel({ defaultSide = 'buy' }: TradePanelProps) {
   const [escrowTx, setEscrowTx] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const { isConnected } = useAccount();
+  const { address, isConnected } = useAccount();
   const { isAuthenticated } = useAuth();
   const { signMessageAsync } = useSignMessage();
   const { escrow, stage: escrowStage, error: escrowError } = useEscrowOrder();
@@ -40,6 +40,9 @@ export function TradePanel({ defaultSide = 'buy' }: TradePanelProps) {
   async function submitOrder() {
     setSubmitError(null);
     try {
+      if (!address) {
+      throw new Error('Wallet not connected');
+    }
       const nonce = Date.now();
       const deadline = Math.floor(Date.now() / 1000) + 60 * 60; // 1 hour valid
       const amountWei = toWeiString(amt);
@@ -63,7 +66,10 @@ export function TradePanel({ defaultSide = 'buy' }: TradePanelProps) {
           `Energy Trading Platform Order\n` +
           `Type: buy\nAmount: ${amountWei}\nPrice: ${priceWei}\n` +
           `Nonce: ${nonce}\nDeadline: ${deadline}`;
-        signature = await signMessageAsync({ message });
+        signature = await signMessageAsync({
+          account: address,
+          message,
+        });
       }
 
       // Step 4: Register order in matching engine DB with the exact same struct parameters

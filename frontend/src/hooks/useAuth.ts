@@ -41,7 +41,10 @@ export function useAuth() {
     const promise = (async () => {
       try {
         const { message } = await api.getNonce(address);
-        const signature = await signMessageAsync({ message });
+        const signature = await signMessageAsync({
+          account: address,
+          message,
+        });
         const result = await api.verifySignature(address, signature);
         api.saveToken(result.token);
         setHousehold(result.household);
@@ -72,15 +75,17 @@ export function useAuth() {
       !attemptedRef.current
     ) {
       attemptedRef.current = true;
-      login();
+      void login();
     }
-    if (!isConnected) {
-      attemptedRef.current = false;
-      setHousehold(null);
-      api.clearToken();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isConnected, address, connectorStatus]);
+  }, [isConnected, address, connectorStatus, household, login]);
 
-  return { household, loading, error, login, isAuthenticated: !!household };
+  const isAuthenticated = isConnected && !!household;
+
+  return {
+    household: isAuthenticated ? household : null,
+    loading,
+    error,
+    login,
+    isAuthenticated,
+  };
 }
