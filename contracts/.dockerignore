@@ -1,0 +1,9 @@
+node_modules
+cache
+artifacts
+coverage
+typechain-types
+.git
+.env
+.DS_Store
+npm-debug.log*

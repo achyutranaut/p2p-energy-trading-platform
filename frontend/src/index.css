@@ -1,0 +1,628 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM — GRIDX ENERGY PLATFORM
+   Palette: Industrial / Financial / Renewable
+   ============================================ */
+
+:root, [data-theme="light"] {
+  /* Core Light Palette */
+  --bg:            #F4F2ED;
+  --surface:       #FFFFFF;
+  --surface-2:     #ECEAE4;
+  --surface-3:     #E2E0DA;
+  --border:        #D8D6CF;
+  --border-strong: #C4C2BB;
+
+  /* Typography */
+  --text-primary:   #1C1D1B;
+  --text-secondary: #686A65;
+  --text-tertiary:  #9A9890;
+
+  /* Semantic Accents */
+  --solar:         #D89B32;
+  --solar-light:   #F0C46E;
+  --solar-dim:     rgba(216, 155, 50, 0.14);
+  --green:         #587A5A;
+  --green-light:   #7EA880;
+  --green-dim:     rgba(88, 122, 90, 0.14);
+  --negative:      #B54A42;
+  --negative-dim:  rgba(181, 74, 66, 0.14);
+  --neutral:       #8C8B87;
+  --neutral-dim:   rgba(140, 139, 135, 0.12);
+
+  /* Energy Flow Colors */
+  --flow-available: #D89B32;
+  --flow-traded:    #587A5A;
+  --flow-grid:      #9A9890;
+  --flow-failed:    #B54A42;
+
+  /* Spacing Scale */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(28,29,27,0.06);
+  --shadow-sm: 0 1px 4px rgba(28,29,27,0.08), 0 0 0 1px rgba(28,29,27,0.04);
+  --shadow-md: 0 2px 8px rgba(28,29,27,0.10), 0 0 0 1px rgba(28,29,27,0.05);
+  --shadow-lg: 0 4px 16px rgba(28,29,27,0.12), 0 0 0 1px rgba(28,29,27,0.06);
+}
+
+[data-theme="dark"] {
+  /* Core Dark Palette — Deep charcoal, soft grey, high readability */
+  --bg:            #121316;
+  --surface:       #1B1D22;
+  --surface-2:     #24272E;
+  --surface-3:     #2E323B;
+  --border:        #323640;
+  --border-strong: #444A57;
+
+  /* Typography */
+  --text-primary:   #EDEAE3;
+  --text-secondary: #9E9F9C;
+  --text-tertiary:  #6E706D;
+
+  /* Semantic Accents */
+  --solar:         #E5A83B;
+  --solar-light:   #F4C773;
+  --solar-dim:     rgba(229, 168, 59, 0.16);
+  --green:         #6B936E;
+  --green-light:   #8EB891;
+  --green-dim:     rgba(107, 147, 110, 0.16);
+  --negative:      #C85B53;
+  --negative-dim:  rgba(200, 91, 83, 0.16);
+  --neutral:       #7A7A77;
+  --neutral-dim:   rgba(122, 122, 119, 0.12);
+
+  /* Energy Flow Colors */
+  --flow-available: #E5A83B;
+  --flow-traded:    #6B936E;
+  --flow-grid:      #6E706D;
+  --flow-failed:    #C85B53;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+body {
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   BASE RESET
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow: hidden;
+  height: 100vh;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   ============================================ */
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.label-sm {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.metric-xl {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.metric-lg {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.metric-md {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.metric-sm {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.mono {
+  font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   SURFACES & CARDS
+   ============================================ */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.panel-inset {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================
+   INTERACTIVE STATES
+   ============================================ */
+
+.interactive {
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.interactive:hover {
+  background: var(--surface-2);
+}
+
+/* ============================================
+   SCROLLBARS
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ============================================
+   STATUS INDICATORS
+   ============================================ */
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.healthy { background: var(--green); }
+.status-dot.warning { background: var(--solar); }
+.status-dot.error   { background: var(--negative); }
+.status-dot.neutral { background: var(--neutral); }
+
+.status-dot.pulse {
+  animation: pulse-dot 2.5s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ============================================
+   BADGE / TAG
+   ============================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge.positive {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.badge.negative {
+  background: var(--negative-dim);
+  color: var(--negative);
+}
+
+.badge.warning {
+  background: var(--solar-dim);
+  color: var(--solar);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: #F4F2ED;
+  border-color: var(--text-primary);
+}
+
+.btn-primary:hover {
+  background: #2E2F2D;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-2);
+  border-color: var(--text-secondary);
+}
+
+.btn-buy {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.btn-buy:hover {
+  background: #4A6A4C;
+}
+
+.btn-sell {
+  background: var(--solar);
+  color: white;
+  border-color: var(--solar);
+}
+
+.btn-sell:hover {
+  background: #C08A28;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 5px 8px;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+
+.input-field {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  transition: border-color 0.12s ease;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--text-secondary);
+  box-shadow: 0 0 0 3px rgba(28,29,27,0.06);
+}
+
+.input-field::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ============================================
+   ORDER BOOK ROWS
+   ============================================ */
+
+.ob-row {
+  display: grid;
+  align-items: center;
+  padding: 3px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.08s ease;
+}
+
+.ob-row:hover {
+  background: rgba(28,29,27,0.04);
+}
+
+.ob-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 1px;
+  transition: width 0.4s ease;
+}
+
+.ob-bar.ask { background: var(--negative-dim); right: 0; }
+.ob-bar.bid { background: var(--green-dim); left: 0; }
+
+/* ============================================
+   RECHARTS OVERRIDES
+   ============================================ */
+
+.recharts-cartesian-axis-tick text {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  fill: var(--text-tertiary);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* ============================================
+   THREE.JS CANVAS
+   ============================================ */
+
+.three-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.three-canvas:active {
+  cursor: grabbing;
+}
+
+/* ============================================
+   TOOLTIP
+   ============================================ */
+
+.node-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 12px;
+  min-width: 180px;
+  transition: opacity 0.1s ease;
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease forwards;
+}
+
+@keyframes flow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+.animate-flow-pulse {
+  animation: flow-pulse 2s ease infinite;
+}
+
+/* ============================================
+   NAV RAIL
+   ============================================ */
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.1s ease;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--text-primary);
+}
+
+/* ============================================
+   TABLE
+   ============================================ */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid rgba(216,214,207,0.5);
+  cursor: pointer;
+  transition: background 0.08s ease;
+}
+
+.data-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.data-table tbody td {
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   SETTLEMENT TIMELINE
+   ============================================ */
+
+.timeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.timeline-dot.complete { background: var(--green); }
+.timeline-dot.pending  { background: var(--solar); border: 2px solid var(--solar-light); }
+.timeline-dot.inactive { background: var(--border-strong); }
+
+.timeline-line {
+  width: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+  align-self: stretch;
+  margin-left: 3.5px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .sidebar-collapsed .nav-item span {
+    display: none;
+  }
+  .sidebar-collapsed {
+    width: 52px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+  #root {
+    height: auto;
+    min-height: 100vh;
+  }
+}

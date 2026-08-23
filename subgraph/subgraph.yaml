@@ -1,0 +1,33 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: TradeSettlement
+    network: polygon-amoy
+    source:
+      address: "0x0000000000000000000000000000000000000000"
+      abi: TradeSettlement
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Order
+        - Trade
+        - Account
+        - ProtocolStat
+      abis:
+        - name: TradeSettlement
+          file: ../contracts/artifacts/contracts/TradeSettlement.sol/TradeSettlement.json
+      eventHandlers:
+        - event: OrderEscrowed(indexed address,indexed bytes32,uint256)
+          handler: handleOrderEscrowed
+        - event: TradeSettled(indexed address,indexed address,uint256,uint256,bytes32)
+          handler: handleTradeSettled
+        - event: OrderCancelled(indexed bytes32,indexed address)
+          handler: handleOrderCancelled
+        - event: EmergencyPaused(indexed address)
+          handler: handleEmergencyPaused
+      file: ./src/mapping.ts

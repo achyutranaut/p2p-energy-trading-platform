@@ -1,0 +1,151 @@
+openapi: 3.0.0
+info:
+  title: P2P Energy Trading Platform API
+  version: 1.0.0
+  description: >
+    OpenAPI specification for the P2P Decentralized Energy Trading Platform.
+    Enables households to trade surplus clean energy off-chain with atomic on-chain settlement on Polygon Amoy.
+
+servers:
+  - url: http://localhost:5050
+    description: Local Development Server
+
+paths:
+  /health:
+    get:
+      summary: Health Check
+      responses:
+        '200':
+          description: Server is running and healthy
+
+  /auth/nonce:
+    post:
+      summary: Request Nonce Message for Wallet Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [walletAddress]
+              properties:
+                walletAddress:
+                  type: string
+                  example: '0x71C8401D2fFe41203a9859f77f5B2Ce6Dfd547A1'
+      responses:
+        '200':
+          description: Nonce challenge generated
+
+  /auth/verify:
+    post:
+      summary: Verify EIP-191 Signature and Obtain JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [walletAddress, signature]
+              properties:
+                walletAddress:
+                  type: string
+                signature:
+                  type: string
+      responses:
+        '200':
+          description: Authentication successful, returns JWT bearer token
+
+  /auth/me:
+    get:
+      summary: Get Profile of Logged-in Household
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: User profile and role
+
+  /orders:
+    get:
+      summary: List Open / Filtered Energy Orders
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+          description: 'open | matched | cancelled'
+      responses:
+        '200':
+          description: List of active orders
+    post:
+      summary: Create New Signed Order (Buy or Escrowed Sell)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, amount, price, nonce, deadline, signature]
+              properties:
+                type:
+                  type: string
+                  enum: [buy, sell]
+                amount:
+                  type: string
+                  description: Amount in wei (10^18 units of EnergyToken)
+                price:
+                  type: string
+                  description: Price in wei per unit
+                nonce:
+                  type: integer
+                deadline:
+                  type: integer
+                signature:
+                  type: string
+      responses:
+        '201':
+          description: Order created and evaluated by matching engine
+
+  /orders/{id}:
+    delete:
+      summary: Cancel an Open Order
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order marked as cancelled
+
+  /analytics/summary:
+    get:
+      summary: Get 24h Trading & Carbon Metrics
+      responses:
+        '200':
+          description: Aggregate market statistics
+
+  /analytics/volume:
+    get:
+      summary: Get Volume Time-Series Data
+      responses:
+        '200':
+          description: Historical traded energy volumes
+
+  /analytics/price-history:
+    get:
+      summary: Get Historical Settlement Prices
+      responses:
+        '200':
+          description: Price trends over time
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

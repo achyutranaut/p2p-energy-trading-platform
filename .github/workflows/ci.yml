@@ -1,0 +1,62 @@
+name: CI / CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  smart-contracts:
+    name: Test Smart Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: contracts/package-lock.json
+      - name: Install dependencies
+        working-directory: ./contracts
+        run: npm ci
+      - name: Run Hardhat Tests
+        working-directory: ./contracts
+        run: npx hardhat test
+
+  backend-api:
+    name: Test Backend API & Services
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+      - name: Install dependencies
+        working-directory: ./backend
+        run: npm ci
+      - name: Run Jest API Tests
+        working-directory: ./backend
+        run: npm test
+
+  frontend-build:
+    name: Typecheck & Build Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm ci
+      - name: Typecheck TypeScript
+        working-directory: ./frontend
+        run: npx tsc --noEmit
+      - name: Build Production Assets
+        working-directory: ./frontend
+        run: npm run build

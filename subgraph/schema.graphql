@@ -1,0 +1,42 @@
+type Account @entity {
+  id: ID! # walletAddress
+  escrowedOrders: [Order!]! @derivedFrom(field: "seller")
+  boughtTrades: [Trade!]! @derivedFrom(field: "buyer")
+  soldTrades: [Trade!]! @derivedFrom(field: "seller")
+  totalEnergyBought: BigInt!
+  totalEnergySold: BigInt!
+}
+
+type Order @entity {
+  id: ID! # orderHash
+  seller: Account!
+  amount: BigInt!
+  price: BigInt!
+  nonce: BigInt!
+  deadline: BigInt!
+  status: String! # ESCROWED, SETTLED, CANCELLED
+  escrowTxHash: Bytes!
+  createdAt: BigInt!
+  settledAt: BigInt
+}
+
+type Trade @entity {
+  id: ID! # txHash-logIndex
+  order: Order!
+  buyer: Account!
+  seller: Account!
+  amount: BigInt!
+  price: BigInt!
+  fee: BigInt!
+  txHash: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type ProtocolStat @entity {
+  id: ID! # "global"
+  totalVolumeKWh: BigInt!
+  totalTradesCount: BigInt!
+  totalFeesCollected: BigInt!
+  isPaused: Boolean!
+}

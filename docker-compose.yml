@@ -1,0 +1,64 @@
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports: ["5050:5050"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file: ./backend/.env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/energy-trading
+      - REDIS_URI=redis://redis:6379
+      - PORT=5050
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5050/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5050
+        VITE_WALLETCONNECT_PROJECT_ID: "74579d829dd6133fdfb46d6bc8725fdd"
+        VITE_ENERGY_TOKEN_ADDRESS: "0x9e465482750cc52A736E3A60f6D567DD57B6027A"
+        VITE_TRADE_SETTLEMENT_ADDRESS: "0x3C577928C13b5F97b7c8C8d9561FF3eECA3A32eA"
+    ports: ["5173:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  hardhat-node:
+    build:
+      context: ./contracts
+      dockerfile: Dockerfile
+    ports: ["8545:8545"]
+    command: ["npx", "hardhat", "node"]
+
+volumes:
+  mongo-data:

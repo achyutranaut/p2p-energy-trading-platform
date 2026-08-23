@@ -1,0 +1,18 @@
+{
+  "network": "amoy",
+  "chainId": 80002,
+  "contracts": {
+    "EnergyToken": {
+      "address": "0x9e465482750cc52A736E3A60f6D567DD57B6027A"
+    },
+    "TradeSettlement": {
+      "address": "0x3C577928C13b5F97b7c8C8d9561FF3eECA3A32eA",
+      "constructorArgs": {
+        "energyToken": "0x9e465482750cc52A736E3A60f6D567DD57B6027A",
+        "treasury": "0x19448E01816A51531a394793775B31A8d648578d",
+        "feeBasisPoints": 50
+      }
+    }
+  },
+  "deployedAt": "2026-08-19"
+}
