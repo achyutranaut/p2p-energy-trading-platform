@@ -20,6 +20,7 @@ A production-grade, full-stack Web3 application that enables renewable energy pr
 ## 🏗️ System Architecture
 
 ```mermaid
+
 flowchart TD
 
     UI["React + Vite UI<br/>RainbowKit / Wagmi / Three.js"]
@@ -41,6 +42,7 @@ flowchart TD
     UI -->|"REST / Socket.io"| API
 
     API --> DB
+
     API --> SOCKET
 
     SOCKET -->|"Real-time Updates"| UI
@@ -54,6 +56,10 @@ flowchart TD
     CONTRACTS -->|"Events"| EVENTS
 
     EVENTS -->|"Database Sync"| DB
+
+```
+
+---
 
 ## 📁 Repository Structure
 
