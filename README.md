@@ -21,9 +21,10 @@ A production-grade, full-stack Web3 application that enables renewable energy pr
 
 ```mermaid
 flowchart TD
-    UI["React + Vite UI<br/>RainbowKit / Wagmi / Three.js 3D"]
-    
-    API["Express Backend<br/>JWT Auth (EIP-191) • Zod Validation<br/>Rate Limiting • Swagger /api-docs"]
+
+    UI["React + Vite UI<br/>RainbowKit / Wagmi / Three.js"]
+
+    API["Express Backend<br/>JWT Auth (EIP-191)<br/>Zod Validation<br/>Rate Limiting • Swagger"]
 
     DB["MongoDB<br/>Persistent Storage"]
 
@@ -31,30 +32,28 @@ flowchart TD
 
     MATCH["Matching Engine<br/>Price-Time FIFO"]
 
-    BRIDGE["Blockchain Bridge<br/>ethers.js"]
+    BRIDGE["Blockchain Bridge<br/>ethers.js<br/>EIP-712 Orders"]
 
-    CONTRACT["Smart Contracts Layer<br/>Polygon Amoy Testnet<br/><br/>TradeSettlement.sol<br/>Escrow • EIP-712 • Nonces<br/><br/>EnergyToken.sol<br/>ERC-20 • Pausable"]
+    CONTRACTS["Smart Contracts<br/><br/>TradeSettlement.sol<br/>Escrow • EIP-712 • Nonces<br/><br/>EnergyToken.sol<br/>ERC-20 • Pausable<br/><br/>Polygon Amoy"]
 
-    WORKER["Event Listener Worker<br/>Chain → DB Sync"]
+    EVENTS["Event Listener Worker<br/>Chain → DB Sync"]
 
     UI -->|"REST / Socket.io"| API
 
     API --> DB
     API --> SOCKET
 
+    SOCKET -->|"Real-time Updates"| UI
+
     DB --> MATCH
 
     MATCH -->|"EIP-712 Signed Orders"| BRIDGE
 
-    BRIDGE -->|"settleTrade()"| CONTRACT
+    BRIDGE -->|"settleTrade()"| CONTRACTS
 
-    CONTRACT -->|"TradeSettled<br/>OrderEscrowed"| WORKER
+    CONTRACTS -->|"Events"| EVENTS
 
-    WORKER -->|"Sync"| DB
-
-    SOCKET -->|"Real-time Updates"| UI
-```
----
+    EVENTS -->|"Database Sync"| DB
 
 ## 📁 Repository Structure
 
