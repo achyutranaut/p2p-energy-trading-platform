@@ -17,48 +17,43 @@ A production-grade, full-stack Web3 application that enables renewable energy pr
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
-```
-                    +---------------------------------------------+
-                    |               React + Vite UI               |
-                    |      (RainbowKit / Wagmi / Three.js 3D)     |
-                    +----------------------+----------------------+
-                                           | REST / Socket.io
-                    +----------------------v----------------------+
-                    |               Express Backend               |
-                    |   • JWT Auth (EIP-191)  • Zod Validation    |
-                    |   • Rate Limiting       • Swagger /api-docs |
-                    +-----------+---------------------+-----------+
-                                |                     |
-             +------------------v---+             +---v------------------+
-             |       MongoDB        |             |      Socket.io       |
-             | (Persistent Storage) |             | Real-time Broadcast  |
-             +----------------------+             +----------------------+
-                                |
-             +------------------v---+
-             |   Matching Engine    |
-             |  (Price-Time FIFO)   |
-             +------------------+---+
-                                | EIP-712 Signed Orders
-             +------------------v---+
-             |  Blockchain Bridge   |
-             |     (ethers.js)      |
-             +------------------+---+
-                                | settleTrade()
-             +------------------v---------------------------------+
-             |             Smart Contracts Layer                  |
-             |   • TradeSettlement.sol (Escrow, EIP-712, Nonces)  |
-             |   • EnergyToken.sol (ERC-20, Pausable)             |
-             |               (Polygon Amoy Testnet)               |
-             +------------------+---------------------------------+
-                                | Events (TradeSettled, OrderEscrowed)
-             +------------------v---+
-             | Event Listener Worker|
-             | (Chain -> DB Sync)   |
-             +----------------------+
-```
+```mermaid
+flowchart TD
+    UI["React + Vite UI<br/>RainbowKit / Wagmi / Three.js 3D"]
+    
+    API["Express Backend<br/>JWT Auth (EIP-191) • Zod Validation<br/>Rate Limiting • Swagger /api-docs"]
 
+    DB["MongoDB<br/>Persistent Storage"]
+
+    SOCKET["Socket.io<br/>Real-time Broadcast"]
+
+    MATCH["Matching Engine<br/>Price-Time FIFO"]
+
+    BRIDGE["Blockchain Bridge<br/>ethers.js"]
+
+    CONTRACT["Smart Contracts Layer<br/>Polygon Amoy Testnet<br/><br/>TradeSettlement.sol<br/>Escrow • EIP-712 • Nonces<br/><br/>EnergyToken.sol<br/>ERC-20 • Pausable"]
+
+    WORKER["Event Listener Worker<br/>Chain → DB Sync"]
+
+    UI -->|"REST / Socket.io"| API
+
+    API --> DB
+    API --> SOCKET
+
+    DB --> MATCH
+
+    MATCH -->|"EIP-712 Signed Orders"| BRIDGE
+
+    BRIDGE -->|"settleTrade()"| CONTRACT
+
+    CONTRACT -->|"TradeSettled<br/>OrderEscrowed"| WORKER
+
+    WORKER -->|"Sync"| DB
+
+    SOCKET -->|"Real-time Updates"| UI
+```
 ---
 
 ## 📁 Repository Structure
